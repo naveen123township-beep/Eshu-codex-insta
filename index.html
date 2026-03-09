@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESHU CODEX – Premium Instagram Downloader</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--neon:#00f5d4;--neon2:#7b2fff;--neon3:#ff2fff;
+--bg:#04050d;--glass:rgba(255,255,255,0.04);--glass2:rgba(255,255,255,0.08);
+--border:rgba(0,245,212,0.18);--text:#e8eaf0;--muted:#7a7f9a;
+--font:'Syne',sans-serif;--body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;line-height:1.5}
+
+/* BG PARTICLES */
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* NAVBAR */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:58px;display:flex;align-items:center;justify-content:center;
+  background:rgba(4,5,13,0.75);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:var(--font);font-size:1.15rem;font-weight:800;letter-spacing:0.08em;
+  background:linear-gradient(135deg,var(--neon),var(--neon2),var(--neon3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  text-decoration:none;user-select:none;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:58px 5% 0;position:relative;z-index:1;
+}
+.hero-inner{
+  width:100%;max-width:1200px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:32px;
+}
+.hero-left{flex:1 1 0;min-width:0}
+.hero-badge{
+  display:inline-block;font-family:var(--font);font-size:0.72rem;font-weight:700;
+  letter-spacing:0.22em;text-transform:uppercase;color:var(--neon);
+  border:1px solid rgba(0,245,212,0.35);border-radius:100px;
+  padding:4px 14px;margin-bottom:14px;
+  background:rgba(0,245,212,0.07);
+  animation:badgePulse 3s ease-in-out infinite;
+}
+@keyframes badgePulse{0%,100%{box-shadow:0 0 0 0 rgba(0,245,212,0.3)}50%{box-shadow:0 0 0 8px rgba(0,245,212,0)}}
+
+.hero-brand{
+  font-family:var(--font);font-size:clamp(3.2rem,8vw,6.5rem);
+  font-weight:800;line-height:0.95;letter-spacing:-0.02em;
+  background:linear-gradient(135deg,var(--neon) 0%,#fff 40%,var(--neon2) 80%,var(--neon3) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 40px rgba(0,245,212,0.4));
+  margin-bottom:16px;
+}
+.hero-title{
+  font-family:var(--font);font-size:clamp(1.1rem,2.5vw,1.6rem);
+  font-weight:700;color:var(--text);line-height:1.3;margin-bottom:12px;
+}
+.hero-desc{
+  font-size:clamp(0.85rem,1.5vw,1rem);color:var(--muted);
+  max-width:420px;line-height:1.65;margin-bottom:28px;
+}
+
+/* MAGNETIC CTA */
+.cta-wrap{display:inline-block;cursor:pointer}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 32px;border-radius:100px;
+  background:linear-gradient(135deg,var(--neon),var(--neon2));
+  color:#04050d;font-family:var(--font);font-weight:800;font-size:0.95rem;
+  letter-spacing:0.05em;text-decoration:none;
+  box-shadow:0 0 32px rgba(0,245,212,0.45),0 4px 24px rgba(123,47,255,0.3);
+  transition:box-shadow 0.3s,transform 0.2s;
+  position:relative;overflow:hidden;
+}
+.cta-btn::before{
+  content:'';position:absolute;top:-50%;left:-60%;width:40%;height:200%;
+  background:rgba(255,255,255,0.25);transform:skewX(-20deg);
+  transition:left 0.55s cubic-bezier(0.4,0,0.2,1);
+}
+.cta-btn:hover::before{left:130%}
+.cta-btn:hover{box-shadow:0 0 60px rgba(0,245,212,0.7),0 8px 40px rgba(123,47,255,0.5);transform:translateY(-2px)}
+.cta-arr{font-size:1.1rem;transition:transform 0.25s}
+.cta-btn:hover .cta-arr{transform:translateX(4px)}
+
+/* HERO RIGHT / IMAGE */
+.hero-right{flex:0 0 42%;display:flex;align-items:center;justify-content:center;position:relative}
+.hero-img-wrap{
+  position:relative;width:100%;max-width:420px;
+  animation:floatImg 4.5s ease-in-out infinite;
+}
+@keyframes floatImg{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-18px) rotate(1.5deg)}}
+.hero-img-wrap::before{
+  content:'';position:absolute;inset:-20px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,245,212,0.18) 0%,transparent 70%);
+  animation:glowPulse 3s ease-in-out infinite alternate;
+}
+@keyframes glowPulse{0%{opacity:0.5;transform:scale(0.95)}100%{opacity:1;transform:scale(1.05)}}
+.hero-img{
+  width:100%;height:auto;display:block;
+  filter:drop-shadow(0 0 50px rgba(0,245,212,0.35)) drop-shadow(0 20px 40px rgba(123,47,255,0.25));
+  border-radius:16px;
+}
+
+/* SECTIONS COMMON */
+section{position:relative;z-index:1;padding:64px 5%}
+.sec-label{
+  font-family:var(--font);font-size:0.68rem;font-weight:700;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--neon);margin-bottom:10px;display:block;
+}
+.sec-title{
+  font-family:var(--font);font-size:clamp(1.6rem,4vw,2.8rem);
+  font-weight:800;line-height:1.15;margin-bottom:10px;
+  background:linear-gradient(135deg,#fff 60%,var(--neon));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.sec-sub{color:var(--muted);font-size:0.95rem;max-width:520px;margin:0 auto 40px;text-align:center}
+
+/* FEATURES */
+.features{background:linear-gradient(180deg,var(--bg) 0%,rgba(10,8,30,0.9) 100%)}
+.features-head{text-align:center;margin-bottom:40px}
+.feat-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  max-width:1100px;margin:0 auto;
+}
+.feat-card{
+  background:var(--glass);border:1px solid var(--border);border-radius:20px;
+  padding:28px 22px;
+  backdrop-filter:blur(14px);
+  position:relative;overflow:hidden;
+  transition:transform 0.35s cubic-bezier(0.4,0,0.2,1),border-color 0.35s,box-shadow 0.35s;
+  cursor:default;
+}
+.feat-card:hover{
+  transform:translateY(-6px) scale(1.02);
+  border-color:rgba(0,245,212,0.4);
+  box-shadow:0 8px 40px rgba(0,245,212,0.15),inset 0 0 30px rgba(0,245,212,0.04);
+}
+.feat-icon{width:44px;height:44px;margin-bottom:14px}
+.feat-name{font-family:var(--font);font-weight:700;font-size:1.05rem;margin-bottom:6px;color:#fff}
+.feat-desc{font-size:0.85rem;color:var(--muted);line-height:1.55}
+
+/* WHY SECTION */
+.why{background:rgba(8,6,24,0.8)}
+.why-head{text-align:center;margin-bottom:36px}
+.why-row{
+  display:flex;gap:16px;max-width:1000px;margin:0 auto;
+  justify-content:center;
+}
+.why-block{
+  flex:1 1 0;
+  background:var(--glass);border:1px solid rgba(123,47,255,0.25);
+  border-radius:18px;padding:28px 20px;text-align:center;
+  transition:transform 0.35s,border-color 0.35s,box-shadow 0.35s;
+}
+.why-num{
+  font-family:var(--font);font-size:2.2rem;font-weight:800;
+  background:linear-gradient(135deg,var(--neon2),var(--neon3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:8px;display:block;
+}
+.why-title{font-family:var(--font);font-weight:700;font-size:1.05rem;margin-bottom:6px;color:#fff}
+.why-desc{font-size:0.85rem;color:var(--muted);line-height:1.5}
+
+/* FINAL CTA */
+.final-cta{padding:56px 5%;text-align:center}
+.cta-glass{
+  max-width:720px;margin:0 auto;
+  background:linear-gradient(135deg,rgba(0,245,212,0.07),rgba(123,47,255,0.07));
+  border:1px solid rgba(0,245,212,0.25);border-radius:28px;
+  padding:52px 40px;
+  box-shadow:0 0 60px rgba(0,245,212,0.08),0 0 100px rgba(123,47,255,0.06);
+  backdrop-filter:blur(20px);
+}
+
+/* FOOTER */
+footer{
+  text-align:center;padding:20px;
+  font-size:0.78rem;color:var(--muted);
+  border-top:1px solid rgba(255,255,255,0.06);
+  position:relative;z-index:1;
+}
+
+/* REVEALS */
+.reveal{opacity:0;transform:translateY(32px) scale(0.98);transition:0.7s cubic-bezier(0.4,0,0.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0) scale(1)}
+.shimmer-text{
+  background:linear-gradient(90deg,var(--text) 0%,var(--neon) 40%,var(--text) 80%);
+  background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer 4s linear infinite;
+}
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+
+@media(max-width:600px){
+  .hero-inner{flex-direction:row;flex-wrap:nowrap;gap:16px}
+  .hero-brand{font-size:clamp(1.8rem,9vw,2.8rem)}
+  section{padding:48px 4%}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<nav>
+  <a href="index.html" class="nav-logo">ESHU CODEX</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <span class="hero-badge reveal">WELCOME TO IGD OX</span>
+      <div class="hero-brand" id="brandText">IGD OX</div>
+      <h1 class="hero-title reveal" style="transition-delay:0.1s">Download Instagram Reels &amp; Posts Instantly</h1>
+      <p class="hero-desc reveal" style="transition-delay:0.2s">The fastest, cleanest way to save any Instagram content. No login. No limits. Just paste and download.</p>
+      <div class="cta-wrap reveal" style="transition-delay:0.3s" id="magnetBtn">
+        <a href="app.html" class="cta-btn">
+          Start Downloading <span class="cta-arr">&#8594;</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-right reveal" style="transition-delay:0.2s">
+      <div class="hero-img-wrap">
+        <img src="solo.png" alt="IGD OX" class="hero-img" onerror="this.style.display='none';this.parentNode.innerHTML=heroFallback()">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="features-head">
+    <span class="sec-label reveal">What We Offer</span>
+    <h2 class="sec-title reveal">Everything You Need</h2>
+    <p class="sec-sub reveal">Powerful reasons why IGD OX is the best Instagram downloader.</p>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card reveal">
+      <div class="feat-name">Fast Download</div>
+      <div class="feat-desc">Lightning-fast processing gets your content ready in milliseconds.</div>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:0.1s">
+      <div class="feat-name">HD Quality</div>
+      <div class="feat-desc">Download in original HD resolution — no quality loss.</div>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:0.2s">
+      <div class="feat-name">100% Free</div>
+      <div class="feat-desc">No subscriptions. No hidden charges. Forever free for everyone.</div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="why-head">
+    <span class="sec-label reveal">Why IGD OX</span>
+    <h2 class="sec-title reveal">Built by ESHU CODEX</h2>
+    <p class="sec-sub reveal">Optimized for speed and privacy.</p>
+  </div>
+  <div class="why-row">
+    <div class="why-block reveal">
+      <span class="why-num shimmer-text">01</span>
+      <div class="why-title">Zero Ads</div>
+      <div class="why-desc">Pure tool experience. No banners, no pop-ups ever.</div>
+    </div>
+    <div class="why-block reveal" style="transition-delay:0.1s">
+      <span class="why-num shimmer-text">02</span>
+      <div class="why-title">Secure</div>
+      <div class="why-desc">Your data is never stored on our servers.</div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="cta-glass reveal">
+    <h2 class="sec-title">Start Downloading Now</h2>
+    <p>Join thousands who use IGD OX every day.</p>
+    <div class="cta-wrap" id="magnetBtn2">
+      <a href="app.html" class="cta-btn">
+        Open Downloader <span class="cta-arr">&#8594;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>&copy; 2026 ESHU CODEX &mdash; IGD OX. Crafted with precision.</span>
+</footer>
+
+<script>
+(function(){
+  const c=document.getElementById('bg-canvas');
+  const ctx=c.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight}
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<80;i++) pts.push({x:Math.random()*9999,y:Math.random()*9999,vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3,r:Math.random()*1.5+0.3,a:Math.random()});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      const hue=p.a<0.5?'0,245,212':'123,47,255';
+      ctx.beginPath();ctx.arc(p.x%W,p.y%H,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${hue},0.3)`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+const revealEls=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible')});
+},{threshold:0.1});
+revealEls.forEach(el=>observer.observe(el));
+
+function heroFallback(){
+  return `<div style="width:100%;height:300px;display:flex;align-items:center;justify-content:center;background:rgba(0,245,212,0.05);border-radius:16px;color:rgba(0,245,212,0.6);">IGD OX</div>`;
+}
+</script>
+</body>
+</html>
